@@ -405,11 +405,17 @@ if (urlParty) {
   $('party-status').textContent = 'INVITE READY · JOIN PARTY';
 }
 
+// Mobile browser tuning: prevent accidental page gestures and render at a phone-friendly
+// pixel density. The DPR limit also keeps rain and shadows responsive on low-power devices.
+renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth <= 800 ? 1.25 : 1.6));
+document.addEventListener('touchmove', (event) => event.preventDefault(), { passive: false });
+document.addEventListener('contextmenu', (event) => event.preventDefault());
+
 // Resize and the single animation/update loop.
 window.addEventListener('resize', () => {
   camera.aspect = innerWidth / innerHeight;
   camera.updateProjectionMatrix();
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.6));
+  renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth <= 800 ? 1.25 : 1.6));
   renderer.setSize(innerWidth, innerHeight);
 });
 
