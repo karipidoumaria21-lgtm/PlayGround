@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#071b26">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23071b26'/%3E%3Cpath d='M43 14v25c0 9-5 14-14 14-6 0-11-3-14-8l8-6c2 3 4 4 7 4 4 0 6-2 6-6V14z' fill='%23c9d6a5'/%3E%3C/svg%3E">
+  <title>Jonkeria: The First Shore</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
+  </script>
+</head>
+<body>
+  <main id="game" aria-label="Jonkeria: The First Shore">
+    <canvas id="world"></canvas>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Jonkeria home"><span class="brand-mark">J</span><span>FIELD NOTES <b>·</b> 01</span></a>
+      <div class="day-chip"><span class="live-dot"></span> THE FIRST SHORE <span class="chip-divider"></span> LATE CRETACEOUS</div>
+      <button class="sound-button" id="soundToggle" aria-label="Toggle sound" title="Toggle sound">♫ <span>SOUND ON</span></button>
+    </header>
+    <section class="mission-card" aria-live="polite">
+      <div class="eyebrow"><span class="eyebrow-line"></span> FIELD JOURNAL <span class="journal-num">01 / 01</span></div>
+      <h1>Find your<br><em>way home.</em></h1>
+      <p class="mission-copy">The tide has carried you far from the nesting shore. Gather the <b>6 sunstones</b> to wake the ancient tide gate.</p>
+      <div class="progress-row"><span> SUNSTONES</span><span id="stoneCount">00 <i>/ 06</i></span></div>
+      <div class="stone-track" id="stoneTrack"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="divider"></div>
+      <div class="status-row"><span class="status-icon">✦</span><div><b id="statusTitle">A quiet beginning</b><small id="statusText">Listen for the shimmer.</small></div></div>
+    </section>
+    <aside class="right-rail">
+      <div class="mini-map" aria-label="Area map"><div class="map-label">TIDE POOL <span>◎</span></div><div class="map-land"></div><div class="map-ring"></div><div id="mapPlayer" class="map-player"></div><div id="mapMarkers"></div></div>
+      <div class="map-caption"><span class="live-dot"></span> YOUR POSITION <span>·</span> NORTH IS UP</div>
+    </aside>
+    <div class="bottom-hud">
+      <div class="creature-tag"><div class="tag-line"></div><span>JONKERIA</span><small>EARLY TETRAPOD · YOU</small></div>
+      <div class="controls-hint"><span class="keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span><span>MOVE</span><i></i><span class="mouse-icon">↔</span><span>LOOK</span><i></i><kbd class="space-key">SPACE</kbd><span>BURST</span></div>
+      <div class="air-meter"><div class="air-label"><span>ENERGY</span><span id="energyText">100%</span></div><div class="air-track"><span id="energyFill"></span></div></div>
+    </div>
+    <div id="toast" class="toast" role="status"></div>
+    <div id="intro" class="overlay">
+      <div class="intro-card">
+        <div class="intro-kicker"><span class="live-dot"></span> A SMALL WORLD, A LONG WAY HOME</div>
+        <div class="intro-title">Before the<br><em>first footsteps.</em></div>
+        <p>Play as Jonkeria, an ancient shoreline wanderer. Explore the tidal basin, collect the sunstones, and find the glowing gate.</p>
+        <button id="startButton" class="start-button">ENTER THE SHALLOWS <span>↗</span></button>
+        <div class="intro-controls">WASD TO SWIM <b>·</b> DRAG TO LOOK <b>·</b> SPACE TO BURST</div>
+      </div>
+      <div class="intro-index">FIELD NOTE <b>01</b><span>PERMIAN COAST, 268 MILLION YEARS AGO</span></div>
+    </div>
+    <div id="win" class="overlay hidden">
+      <div class="intro-card win-card"><div class="intro-kicker"><span class="live-dot"></span> FIELD NOTE COMPLETE</div><div class="intro-title">Home is<br><em>the beginning.</em></div><p>You found the nesting shore. The tide has more stories — go wander again.</p><button id="againButton" class="start-button">PLAY AGAIN <span>↻</span></button><div class="intro-controls">JONKERIA · FIRST SHORE EXPEDITION</div></div>
+    </div>
+    <div id="touchControls" class="touch-controls" aria-label="Touch controls">
+      <div class="touch-pad"><button data-dir="up" aria-label="Forward">▲</button><div><button data-dir="left" aria-label="Left">◀</button><button data-dir="down" aria-label="Back">▼</button><button data-dir="right" aria-label="Right">▶</button></div></div>
+      <button id="touchBurst" class="burst-button">BURST<br>↗</button>
+    </div>
+    <div id="loading" class="loading"><span class="loader"></span><span>FOLLOWING THE SHALLOWS</span></div>
+  </main>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
