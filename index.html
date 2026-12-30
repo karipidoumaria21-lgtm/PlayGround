@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <meta name="theme-color" content="#101c19" />
+  <title>JONKERIA — Wildlands</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="game-shell">
+    <canvas id="world" aria-label="Isometric prehistoric sandbox game"></canvas>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">J</span><div><strong>JONKERIA</strong><small>WILDLANDS · 01</small></div></div>
+      <div class="top-center"><span class="live-dot"></span><span id="biomeLabel">FERNWOOD BASIN</span><i></i><span id="clockLabel">DAY 01 · 08:42</span></div>
+      <div class="top-actions"><button class="icon-btn" id="mapBtn" title="Map (M)">⌗</button><button class="icon-btn" id="soundBtn" title="Sound">♫</button><button class="mode-switch" id="modeBtn"><span class="mode-icon">◈</span><span id="modeText">SURVIVAL</span><span class="switch-knob"></span></button></div>
+    </header>
+    <section class="mission-card"><div class="eyebrow"><span class="spark">✦</span> YOUR FIRST EXPEDITION</div><h1>Find your<br><em>wild.</em></h1><p>Gather. Build. Befriend the ancient world.</p><div class="quest-progress"><span class="quest-icon">⌖</span><div><b id="questTitle">A place to call home</b><small id="questSub">Gather 5 wood to begin</small></div><span class="quest-count" id="questCount">0 / 5</span></div></section>
+    <div class="coordinates"><span class="coord-dot"></span><span id="coords">X 024 · Y 018</span><span class="coord-divider"></span><span id="terrainLabel">MOSSY LOWLAND</span></div>
+    <div class="resource-strip" id="resourceStrip">
+      <span class="resource-pill"><i class="res-wood">▰</i><b id="woodCount">8</b></span><span class="resource-pill"><i class="res-stone">◆</i><b id="stoneCount">4</b></span><span class="resource-pill"><i class="res-berry">●</i><b id="berryCount">3</b></span>
+      <span class="strip-divider"></span><span class="health"><span class="heart">♥</span><span id="healthCount">100</span></span>
+    </div>
+    <div class="right-rail"><button class="rail-button active" data-panel="bag"><span>▤</span><small>BAG</small></button><button class="rail-button" data-panel="creatures"><span>♧</span><small>FIELD</small></button><button class="rail-button" data-panel="craft"><span>⌘</span><small>BUILD</small></button></div>
+    <aside class="side-panel" id="sidePanel"><div class="panel-head"><div><small>YOUR FIELD NOTES</small><h2 id="panelTitle">Pack</h2></div><button id="closePanel">×</button></div><div id="panelBody"></div></aside>
+    <div class="toast" id="toast"></div>
+    <div class="bottom-ui">
+      <div class="controls-hint"><span class="keycap">WASD</span> MOVE <span class="hint-sep">·</span><span class="keycap">E</span> INTERACT <span class="hint-sep">·</span> CLICK TO GATHER</div>
+      <div class="hotbar" id="hotbar"></div>
+      <div class="bottom-right"><button class="action-btn" id="interactBtn"><span>✦</span> INTERACT <kbd>E</kbd></button><div class="save-indicator"><span></span> WORLD SAVED</div></div>
+    </div>
+    <div class="touch-controls"><button data-dir="up">▲</button><div><button data-dir="left">◀</button><button data-dir="down">▼</button><button data-dir="right">▶</button></div></div>
+    <div class="map-overlay" id="mapOverlay"><div class="map-card"><button id="closeMap">×</button><small>FIELD ATLAS · DAY 01</small><h2>The Wildlands</h2><canvas id="miniMap" width="440" height="300"></canvas><p>Fernwood Basin — an ancient valley waiting to be known.</p></div></div>
+    <div class="help-pop" id="helpPop"><b>FIELD TIP</b><span>Walk up to a tree, stone or berry bush and press <kbd>E</kbd> to gather. Tap the world to interact too.</span><button id="dismissHelp">Got it</button></div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
