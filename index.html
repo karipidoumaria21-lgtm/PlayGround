@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#111811" />
+  <title>Prehistoric Ragdoll Sandbox</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+    {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
+  </script>
+  <script type="module" src="game.js"></script>
+</head>
+<body>
+  <main id="game">
+    <canvas id="world" aria-label="3D prehistoric dinosaur sandbox"></canvas>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Prehistoric sandbox home">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span class="brand-copy"><strong>FOSSIL<span>LAB</span></strong><small>PREHISTORIC SANDBOX <i>•</i> 01</small></span>
+      </a>
+      <div class="world-tag"><span class="live-dot"></span><span>THE LOST BASIN</span><b>DAY 08</b></div>
+      <div class="top-stats">
+        <div class="stat"><span class="stat-icon leaf-icon">✳</span><span><b id="dino-count">03</b><small>CREATURES</small></span></div>
+        <i class="stat-divider"></i>
+        <div class="stat"><span class="stat-icon tar-icon">◉</span><span><b id="ragdoll-count">00</b><small>RAGDOLLING</small></span></div>
+      </div>
+    </header>
+
+    <aside class="panel species-panel">
+      <div class="panel-kicker"><span class="kicker-line"></span>THE FIELD GUIDE</div>
+      <h1>Your<br /><em>Jurassic</em><br />playground.</h1>
+      <p class="panel-intro">Pick a prehistoric pal and drop them into the wild.</p>
+      <div class="species-head"><span>CHOOSE A SPECIES</span><span id="species-total">05</span></div>
+      <div class="species-list" id="species-list"></div>
+      <button class="primary-button" id="spawn-button"><span class="plus">＋</span><span>SPAWN DINOSAUR</span><span class="button-key">↵</span></button>
+      <div class="panel-foot"><span class="tiny-spark">✳</span> NO RULES. JUST PREHISTORY.</div>
+    </aside>
+
+    <aside class="panel inspector" id="inspector">
+      <div class="inspector-top"><span class="panel-kicker"><span class="kicker-line"></span>CREATURE STATUS</span><button id="focus-button" title="Focus camera on creature">◎</button></div>
+      <div class="creature-badge"><span id="selected-mark">✦</span></div>
+      <h2 id="selected-name">HERRERASAURUS</h2>
+      <p class="creature-subtitle" id="selected-subtitle">THE QUICK-FOOTED HUNTER</p>
+      <div class="status-chip" id="status-chip"><span></span><b>ON THE LOOSE</b></div>
+      <div class="inspector-rule"></div>
+      <p class="action-label">MAKE SOME TROUBLE</p>
+      <button class="action-button smack-button" id="smack-button"><span class="action-icon">✳</span><span><b>SMACK</b><small>Send them tumbling</small></span><kbd>SPACE</kbd></button>
+      <button class="action-button toss-button" id="toss-button"><span class="action-icon">↗</span><span><b>YEET</b><small>Launch toward the tar pit</small></span><kbd>T</kbd></button>
+      <p class="recovery-note"><span>↻</span> Back on their feet in <b>10 seconds</b></p>
+    </aside>
+
+    <div class="aim-hint"><span class="mouse-icon"><i></i></span><span><b>DRAG</b> to grab & toss <i>·</i> <b>CLICK</b> to select</span></div>
+    <div class="pit-tag"><span class="pit-pulse"></span><span><b>THE TAR PIT</b><small>STICKY SITUATION</small></span><span class="pit-arrow">↙</span></div>
+    <div class="toast" id="toast"><span>✳</span><b>Nice toss!</b><small>They're gonna feel that.</small></div>
+    <button class="sound-button" id="sound-button" aria-label="Toggle sound effects"><span>♫</span><small>SFX ON</small></button>
+    <button class="reset-button" id="reset-button" aria-label="Reset sandbox"><span>↺</span><small>RESET</small></button>
+    <div class="mobile-controls" id="mobile-controls"><button id="mobile-smack">✳</button><button id="mobile-toss">↗</button></div>
+    <div class="loading" id="loading"><div class="loading-mark">✳</div><b>WAKING UP THE WILD</b><span>Bringing the basin to life…</span><div class="load-bar"><i></i></div></div>
+    <div class="error-message" id="error-message" hidden></div>
+  </main>
+</body>
+</html>
