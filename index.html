@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#101a17" />
+  <title>Prehistoric Extinction — The Long Way Home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="importmap">
+    {"imports":{"three":"https://unpkg.com/three@0.169.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.169.0/examples/jsm/"}}
+  </script>
+</head>
+<body>
+  <main id="game-shell">
+    <canvas id="world" aria-label="Prehistoric wilderness game"></canvas>
+    <div class="film-grain"></div>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Prehistoric Extinction home"><span class="brand-mark">P<span>·</span>E</span><span class="brand-label">FIELD JOURNAL <i>///</i> 66 MYA</span></a>
+      <div class="top-actions">
+        <div class="party-pill"><span class="pulse-dot"></span><span id="party-status">SOLO EXPEDITION</span></div>
+        <button id="party-open" class="icon-btn" aria-label="Multiplayer party" title="Party & voice chat">♧ <span>PARTY</span></button>
+        <button id="sound-toggle" class="icon-btn" aria-label="Toggle sound">♫ <span>SOUND ON</span></button>
+        <button id="pause-btn" class="icon-btn" aria-label="Pause game">Ⅱ <span>PAUSE</span></button>
+      </div>
+    </header>
+
+    <section class="hud" id="hud" aria-label="Expedition status">
+      <div class="hud-left">
+        <div class="chapter">THE LONG WAY HOME <span>— DAY 01</span></div>
+        <div class="distance"><span id="distance">29.0</span><small>MI TO THE NEST</small></div>
+        <div class="progress-track"><div id="distance-fill"></div><span class="nest-pin">⌂</span></div>
+        <div class="route-note"><span class="route-dot"></span><span id="landmark">FERN FALLS</span><span class="route-divider">/</span><span>FOLLOW THE RIVER EAST</span></div>
+      </div>
+      <div class="hud-right">
+        <div class="weather"><span class="weather-icon">☁</span><div><b id="weather-name">MONSOON FRONT</b><small>WIND FROM THE WEST · 18 MPH</small></div></div>
+        <div class="vitals">
+          <div class="vital-row"><span>STAMINA</span><div class="vital-track"><i id="stamina-fill" class="stamina"></i></div><b id="stamina-value">100</b></div>
+          <div class="vital-row"><span>HUNGER</span><div class="vital-track"><i id="hunger-fill" class="hunger"></i></div><b id="hunger-value">72</b></div>
+          <div class="vital-row"><span>THIRST</span><div class="vital-track"><i id="thirst-fill" class="thirst"></i></div><b id="thirst-value">81</b></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="compass" id="compass"><span>N</span><i></i><small>ENE</small></div>
+    <div class="prompt" id="prompt"><span class="keycap">E</span><span id="prompt-text">GATHER FERN</span></div>
+    <div class="toast" id="toast" role="status"></div>
+
+    <section id="welcome" class="welcome-screen">
+      <div class="welcome-backdrop"></div>
+      <div class="welcome-content">
+        <div class="eyebrow"><span></span> A CO-OP SURVIVAL JOURNEY · 66 MILLION YEARS AGO</div>
+        <h1>Prehistoric<br/><em>Extinction</em></h1>
+        <p class="welcome-sub">The nest is 29 miles away. The sky is falling.<br/>Stay together, find the river, and make it home.</p>
+        <div class="welcome-stats"><div><b>29 <small>MI</small></b><span>UNTIL HOME</span></div><div><b>3 <small>FRIENDS</small></b><span>STAY CLOSE</span></div><div><b>1 <small>LIFE</small></b><span>NO SECOND CHANCES</span></div></div>
+        <button id="begin-btn" class="begin-btn"><span>BEGIN THE JOURNEY</span><b>↗</b></button>
+        <div class="controls-note"><span>WASD</span> MOVE <span>SHIFT</span> SPRINT <span>E</span> INTERACT <span>V</span> CALL OUT</div>
+        <div class="welcome-foot">A SMALL LIFE IN A VERY BIG WORLD <span>✳</span> VOICE CHAT AVAILABLE IN PARTY</div>
+      </div>
+      <div class="hero-caption"><span>01 — FERNWOOD BASIN</span><span>LATE CRETACEOUS · 66,000,000 BCE</span></div>
+    </section>
+
+    <div id="pause-layer" class="modal-layer hidden"><div class="modal-card"><span class="eyebrow">TAKE A BREATH</span><h2>Journey paused</h2><p>The rain keeps falling. Your friends are waiting.</p><button id="resume-btn" class="begin-btn"><span>BACK TO THE TRAIL</span><b>↗</b></button></div></div>
+    <div id="end-layer" class="modal-layer hidden"><div class="modal-card"><span class="eyebrow">THE NEST · SAFE AT LAST</span><h2>You made it home.</h2><p>Against the storm, the dark, and the long, long way. Together.</p><button id="again-btn" class="begin-btn"><span>WANDER AGAIN</span><b>↗</b></button></div></div>
+
+    <aside id="party-panel" class="party-panel hidden" aria-label="Party and voice chat">
+      <button id="party-close" class="close-btn">×</button>
+      <span class="eyebrow"><span class="pulse-dot"></span> CO-OP EXPEDITION</span>
+      <h2>Find your herd.</h2>
+      <p>Travel together across the same trail. Create a party and share your invite link with a friend.</p>
+      <div class="party-code" id="party-code">YOUR PARTY IS PRIVATE <b>· · ·</b></div>
+      <button id="create-party" class="party-action">CREATE A PARTY <span>↗</span></button>
+      <button id="copy-invite" class="party-action secondary hidden">COPY INVITE LINK <span>⤴</span></button>
+      <div class="join-row"><input id="join-code" placeholder="Paste a friend's invite link" aria-label="Party invite link"/><button id="join-party">JOIN</button></div>
+      <div class="voice-control"><div><b>PROXIMITY VOICE</b><small id="mic-status">Mic off — your voice stays private</small></div><button id="mic-toggle" class="mic-btn">ENABLE MIC</button></div>
+      <div class="herd-list" id="herd-list"><span class="herd-avatar">◉</span><div><b>You</b><small>Baby triceratops · leader</small></div><span class="online-dot"></span></div>
+      <div class="voice-note">Voice is peer-to-peer. Your browser will ask before using your microphone. Use headphones to prevent echo.</div>
+    </aside>
+
+    <footer class="bottom-hud" id="bottom-hud"><div class="objective"><span class="objective-icon">⌖</span><div><small>CURRENT OBJECTIVE</small><b id="objective-text">FOLLOW THE RIVER TO HIGH GROUND</b></div></div><div class="bottom-center"><span class="tiny-pulse"></span><span id="world-event">DISTANT THUNDER · STORM APPROACHING</span></div><div class="bottom-controls"><span><b>W A S D</b> MOVE</span><span><b>SHIFT</b> RUN</span><span><b>E</b> INTERACT</span></div></footer>
+    <div class="touch-controls" id="touch-controls"><div class="touch-dpad"><button data-move="forward">▲</button><div><button data-move="left">◀</button><button data-move="back">▼</button><button data-move="right">▶</button></div></div><button class="touch-run" id="touch-run">RUN</button><button class="touch-action" id="touch-action">E</button></div>
+    <div class="vignette"></div>
+  </main>
+  <script type="module" src="/game.js"></script>
+</body>
+</html>
